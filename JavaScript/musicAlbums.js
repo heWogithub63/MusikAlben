@@ -3,7 +3,7 @@ var Albums_Nr = [['Addiction','CityLife','Helpsyndrom','Homeless','Hope','Modern
                  ['Hysterical','LastChallenge','Life','MagicLove','Religion','Rolling_a_bike','Sansation_hate','TheMob'],
                  ['Brother','Imigration','Leader','LoveBoundness','MiddLifeCrises','OlderAge','Parasites','Purity'],
                  ['Glorified_new_time','Leis','You_want_me_on_my_knees']];
-var videos = 'Life, Political_Insanaty, Leader';                 
+var videos = 'Life, Political_Insanaty, Leader, CityLife, Hope';                 
 
 var td_Alb = [];
 var txNode = [];
