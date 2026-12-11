@@ -1,19 +1,26 @@
+var MusicIsALive = false;
+
 var Albums = ['Mindfulness', 'OpenEyes'];
-var Albums_Nr = [['Addiction','CityLife','Helpsyndrom','Homeless','Hope','ModernSlavery','Nature','Political_Insanaty'],
-                 ['Hysterical','LastChallenge','Life','MagicLove','Religion','Rolling_a_bike','Sansation_hate','TheMob'],
+var Albums_Nr = [['Addiction','CityLife','HelpSyndrom','Homeless','Hope','ModernSlavery','Nature','Political_Insanaty'],
+                 ['Hysterical','LastChallenge','Life','MagicLove','Religion','Rolling_a_bike','Sensation_Hate','TheMob'],
                  ['Brother','Imigration','Leader','LoveBoundness','MiddLifeCrises','OlderAge','Parasites','Purity'],
-                 ['Glorified_new_time','Leis','You_want_me_on_my_knees']];
+                 ['Glorified_new_Time','Leis','On_my_knees','Outsourced','Lust','Reachable']];
 var videos = 'Life, Political_Insanaty, Leader, CityLife, Hope, Religion';                 
 
 var td_Alb = [];
 var txNode = [];
 var txtNode = [];
+var titlecell = [];
 var txcell = [];
 var table_2;
 var table_2_1 = [];
 var table_03;
 
-var selected = './video/Life_Video.webm';
+var txdiv;
+
+var soundPlayer;
+
+var selected;
 
 function musicAlbums() {
     document.body.style.background = "transparent";
@@ -79,7 +86,7 @@ function createPresentation(tabNr, Album_Name) {
             tr_03[i] = document.createElement('tr');
             td_03[td_03.length] = document.createElement('td');
             
-            td_03[td_03.length -1].appendChild(createTitle(txNode.length, Album_Name[i]));
+            td_03[td_03.length -1].appendChild(createTitle(txNode.length, Albums[tabNr]+'_'+Album_Name[i], 'Title', 'black'));
         
             td_03[td_03.length] = document.createElement('td');
             td_03[td_03.length -1].appendChild(createTx(txtNode.length, Albums[tabNr]+'_'+Album_Name[i], 'Text', 'blue'));
@@ -100,17 +107,54 @@ function createPresentation(tabNr, Album_Name) {
         return table_2_1[tabNr];
 }
 
-function createTitle(n,name) {
-    var cell = document.createElement('td');
-        cell.style.color = 'black';
+function createTitle(n,name,title,color) {
+    titlecell[n] = document.createElement('td');
+    titlecell[n].name = name+'_'+title;
+    titlecell[n].style.color = color;
+    titlecell[n].style.fontSize = '14px';
+    if(MusicIsALive)
+        titlecell[n].onclick = function(event) {
+           var color = 'green';
+           if(event.target.style.color === 'green')
+              color = 'black';
+           
+           var Album = event.target.name.substring(0,event.target.name.indexOf('_'));
+           var Song =  event.target.name.substring(event.target.name.indexOf('_') +1, event.target.name.lastIndexOf('_'));
+           for(var i=0;i<titlecell.length;i++) 
+               if(titlecell[i].style.color === 'green')
+                  titlecell[i].style.color = 'black';
         
-    txNode[n] = document.createTextNode(name);
-	txNode[n].type = "txtNode_"+n;
+                  
+           event.target.style.color = color;  
+           
+           if(color === 'green') {
+              if(typeof soundPlayer !== 'undefined' && !soundPlayer.paused) {
+                 createAudio('stop',soundPlayer,'');
+                 soundPlayer = null;
+              }
+              
+              while (videodiv.hasChildNodes()) {
+                   videodiv.removeChild(videodiv.lastChild);
+              }
+              
+              for(var i=0;i<txcell.length;i++)
+               if(txcell[i].style.color === 'green')
+                  txcell[i].style.color = 'blue';
+              
+              soundPlayer = new Audio('./Albums/'+Album+'/'+Song+'.flac');
+              createAudio('play',soundPlayer,'./Albums/'+Album+'/'+Song+'.flac');
+           } else if(color === 'black')
+              createAudio('stop',soundPlayer,'');
+           
+    }
+    
+    txNode[n] = document.createTextNode(name.substring(name.indexOf('_')+1));
+	txNode[n].type = "titleNode_"+n;
 	txNode[n].name = name;
 
-    cell.appendChild(txNode[n]);
+    titlecell[n].appendChild(txNode[n]);
 
-    return cell;
+    return titlecell[n];
 }
 
 function createTx(n,name,tx,color) {
@@ -175,6 +219,12 @@ function createImg(id,path,theme,height,width) {
               event.target.src = event.target.src.replace('closed','open');
               createPresentation(nr,Albums_Nr[nr]);
            } else {
+              if(typeof soundPlayer !== 'undefined' && !soundPlayer.paused) 
+                 createAudio('stop',soundPlayer,'');
+              if (typeof txdiv !== 'undefined')  
+              while (txdiv.hasChildNodes()) {
+                   txdiv.removeChild(txdiv.lastChild);
+              }
               while (videodiv.hasChildNodes()) {
                    videodiv.removeChild(videodiv.lastChild);
               }
@@ -196,21 +246,43 @@ function createImg(id,path,theme,height,width) {
 }      
 
 function createTxDisplay(selected) {
-     
-     var Imgdiv = document.getElementById('videodiv');
+
+     txdiv = document.getElementById('txdiv');
+     txdiv.style.overflow = 'auto';
+     txdiv.style.width = '420px';
+     txdiv.style.height = '160px';
         
-     while (videodiv.hasChildNodes()) {
-                   videodiv.removeChild(videodiv.lastChild);
+     while (txdiv.hasChildNodes()) {
+                   txdiv.removeChild(txdiv.lastChild);
             }
             
-      Imgdiv.appendChild(createImg('SongImg',selected,'SongImg','420px','420px'));      
+      txdiv.appendChild(createImg('SongImg',selected,'SongImg','840px','420px'));      
        
       scrollTo(0, (document. body. scrollHeight) +480); 
+}
+
+function createAudio(status,player,selected) {
+    
+     if(status === 'play')
+        player.play();
+     else if(status === 'stop') {
+        player.pause();
+        player.currentTime = 0;
+     }
+    
 }
 
 function createVideoDisplay(selected) {
     
     var videodiv = document.getElementById('videodiv');
+    var scto = 480;
+    
+    if(typeof soundPlayer !== 'undefined' && !soundPlayer.paused) {
+       createAudio('stop',soundPlayer,'');
+       for(var i=0;i<titlecell.length;i++) 
+               if(titlecell[i].style.color === 'green')
+                  titlecell[i].style.color = 'black';
+       }
         
     while (videodiv.hasChildNodes()) {
                    videodiv.removeChild(videodiv.lastChild);
@@ -226,11 +298,17 @@ function createVideoDisplay(selected) {
              videoDisplay.style.height = '420px';
              videoDisplay.style.background = '7f7f7f';
              
+             if(selected.endsWith('.mp3')) {
+                videoDisplay.style.width = '420px';
+                videoDisplay.style.height = '30px';
+                scto = 30;
+             }
+             
             
              videodiv.appendChild(videoDisplay);
              
 
-	 scrollTo(0, (document. body. scrollHeight) +480);
+	 scrollTo(0, (document. body. scrollHeight) +scto);
 
 }
     
