@@ -1,12 +1,15 @@
 var MusicIsALive = true;
+var MusicChange = false;
 
 var Albums = ['Mindfulness', 'OpenEyes', 'Wisdom', 'Confrontation'];
 var Albums_Nr = [['Addiction','CityLife','HelpSyndrom','Homeless','Hope','ModernSlavery','Nature','Political_Insanaty'],
                  ['Hysterical','LastChallenge','Life','MagicLove','Religion','Rolling_a_bike','Sensation_Hate','TheMob'],
                  ['Brother','Imigration','Leader','LoveBoundness','MiddLifeCrises','OlderAge','Parasites','Purity'],
                  ['Glorified_new_Time','Leis','On_my_knees','Outsourced','Lust','Reachable']];
-var videos = 'Life, Political_Insanaty, Leader, CityLife, Hope, Religion';                 
+var videos = 'Life, Political_Insanaty, Leader, CityLife, Hope, Religion';
 
+var swichTd;
+var logoTd;
 var td_Alb = [];
 var txNode = [];
 var txtNode = [];
@@ -23,9 +26,37 @@ var soundPlayer;
 var selected;
 
 function musictextvideo() {
+    var swichStat = 'closed';
+    if(MusicIsALive)
+          swichStat = 'open';
+    
+    if(MusicChange) {
+       swichTd.removeChild(swichTd.lastChild);
+       logoTd.removeChild(logoTd.lastChild);
+       while (table_2.hasChildNodes()) {
+                   table_2.removeChild(table_2.lastChild);
+            } 
+        table_2_1 = [];
+        while (videodiv.hasChildNodes()) {
+                   videodiv.removeChild(videodiv.lastChild);
+            } 
+            
+        if(txdiv !== undefined)     
+        while (txdiv.hasChildNodes()) {
+                   txdiv.removeChild(txdiv.lastChild);
+            }
+            
+        if(typeof soundPlayer !== 'undefined' && !soundPlayer.paused) 
+           createAudio('stop',soundPlayer,'');  
+    }
+    
     document.body.style.background = "transparent";
-    var logoTd = document.getElementById('logoAuthor');
+    
+        swichTd = document.getElementById('swicher');
+        swichTd.appendChild(createImg('swicherImg','./Pictures/swicher_'+swichStat+'.png','swicher','30px','70px'));
+        logoTd = document.getElementById('logoAuthor');
         logoTd.appendChild(createImg('logoImg','./Pictures/logoAuthor.png','logoAuthor','120px','100px'));
+       
         table_2 = document.getElementById('table_2'); 
         div_2 = document.createElement('div');
     var tr_Albums = [];
@@ -188,7 +219,31 @@ function createTx(n,name,tx,color) {
 }
 
 function createImg(id,path,theme,height,width) {
-    if(id == "logoImg") {
+
+    if(id == "swicherImg") {
+       var swichImg = document.createElement("img");
+       swichImg.setAttribute('id', id);
+       swichImg.setAttribute('src', path);
+       swichImg.setAttribute('name', theme);
+       swichImg.setAttribute('height', height);
+       swichImg.setAttribute('width', width);
+       swichImg.onclick = function(event) {
+           MusicChange = 'true';
+           if(event.target.src.includes('closed')) {
+              event.target.src = event.target.src.replace('closed','open'); 
+              MusicIsALive = true;
+              //Albums = ['Mindfulness', 'OpenEyes', 'Wisdom', 'Confrontation'];
+              musictextvideo();
+           } else {
+              event.target.src = event.target.src.replace('open','closed');
+              MusicIsALive = false;
+              //Albums = ['Mindfulness', 'OpenEyes'];
+              musictextvideo();
+           }
+       }
+       
+       return swichImg;
+    } else if(id == "logoImg") {
        var logoImg = document.createElement("img");
        logoImg.setAttribute('id', id);
        logoImg.setAttribute('src', path);
