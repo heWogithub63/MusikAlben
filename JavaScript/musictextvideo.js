@@ -5,7 +5,7 @@ var Albums = ['Mindfulness', 'OpenEyes', 'Wisdom', 'Confrontation'];
 var Albums_Nr = [['Addiction','CityLife','HelpSyndrom','Homeless','Hope','ModernSlavery','Nature','Political_Insanaty'],
                  ['Hysterical','LastChallenge','Life','MagicLove','Religion','Rolling_a_bike','Sensation_Hate','TheMob'],
                  ['Brother','Imigration','Leader','LoveBoundness','MiddLifeCrises','OlderAge','Parasites','Purity'],
-                 ['Glorified_new_Time','Leis','On_my_knees','Outsourced','Lust','Reachable']];
+                 ['Glorified_new_Time','Leis','On_my_knees','Outsourced','Lust','Reachable','Romantic']];
 var videos = 'Life, Political_Insanaty, Leader, CityLife, Hope, Religion';
 
 var swichTd;
