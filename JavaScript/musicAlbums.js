@@ -227,7 +227,7 @@ function createImg(id,path,theme,height,width) {
        swichImg.setAttribute('name', theme);
        swichImg.setAttribute('height', height);
        swichImg.setAttribute('width', width);
-       /*swichImg.onclick = function(event) {
+       swichImg.onclick = function(event) {
            MusicChange = 'true';
            if(event.target.src.includes('closed')) {
               event.target.src = event.target.src.replace('closed','open'); 
@@ -240,7 +240,7 @@ function createImg(id,path,theme,height,width) {
               //Albums = ['Mindfulness', 'OpenEyes'];
               musicAlbums();
            }
-       }*/
+       }
        
        return swichImg;
     } else if(id == "logoImg") {
